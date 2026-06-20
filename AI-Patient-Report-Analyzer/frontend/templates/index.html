@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Patient Report Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🩺 AI-Powered Patient Report Analyzer</h1>
+      <p>Paste a patient health report below to extract key health indicators,
+         flag abnormal values, and get a preliminary AI-generated insight.</p>
+    </header>
+
+    <main>
+      <textarea id="reportInput" rows="10"
+        placeholder="Paste patient report text here... e.g. 'Hemoglobin: 10.2 g/dL, Glucose: 145 mg/dL, WBC: 12500 cells/uL. Findings suggest mild anemia.'"></textarea>
+
+      <button id="analyzeBtn">Analyze Report</button>
+
+      <div id="loading" class="hidden">Analyzing report...</div>
+
+      <section id="results" class="hidden">
+        <h2>Summary</h2>
+        <p id="summaryText"></p>
+
+        <h2>Extracted Lab Values</h2>
+        <table id="labTable">
+          <thead>
+            <tr><th>Parameter</th><th>Value</th><th>Normal Range</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <h2>Clinical Keyword Findings</h2>
+        <ul id="keywordList"></ul>
+
+        <h2>Other Detected Entities (NER)</h2>
+        <ul id="entityList"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>⚠ This tool provides preliminary, AI-generated insights only and
+         does not replace professional medical advice.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

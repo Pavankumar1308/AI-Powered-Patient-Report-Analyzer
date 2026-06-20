@@ -1,0 +1,8 @@
+Flask==3.0.3
+spacy==3.7.5
+
+# After installing requirements, download the spaCy English model:
+#   python -m spacy download en_core_web_sm
+#
+# Note: The app works even without spaCy/the model installed — it will
+# automatically fall back to the regex/rule-based clinical NER engine.

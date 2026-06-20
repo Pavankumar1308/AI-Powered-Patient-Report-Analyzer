@@ -1,0 +1,16 @@
+Patient Name: John Doe
+Age: 45
+Date: 2026-06-15
+
+Lab Report:
+Hemoglobin: 10.2 g/dL
+WBC: 12500 cells/uL
+Glucose: 145 mg/dL
+Cholesterol: 230 mg/dL
+Creatinine: 1.1 mg/dL
+Blood Pressure: 138 mmHg
+
+Clinical Notes:
+Patient presents with mild anemia and elevated glucose levels suggestive
+of pre-diabetic status. No signs of infection or malignant findings.
+Follow-up recommended in 2 weeks.
