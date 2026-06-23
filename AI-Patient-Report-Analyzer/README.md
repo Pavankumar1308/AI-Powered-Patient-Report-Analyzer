@@ -1,14 +1,4 @@
 # AI-Powered Patient Report Analyzer
-
-### Resume Bullet (for reference)
-**AI-Powered Patient Report Analyzer** — Developed AI-based report analysis
-and keyword extraction functionality to identify critical health indicators,
-abnormal values, and generate preliminary insights from patient reports
-tracking. **Tech Stack:** Python, JavaScript, Natural Language Processing
-(NLP), Named Entity Recognition (NER).
-
----
-
 ## 1. Project Overview
 
 The AI-Powered Patient Report Analyzer is a full-stack web application that
@@ -260,20 +250,3 @@ under-performs on highly specific domain vocabulary without fine-tuning.
   time.
 
 ---
-
-## 9. How to Push This Project to GitHub
-
-```bash
-cd AI-Patient-Report-Analyzer
-git init
-git add .
-git commit -m "Initial commit: AI-Powered Patient Report Analyzer"
-git branch -M main
-git remote add origin https://github.com/<your-username>/AI-Patient-Report-Analyzer.git
-git push -u origin main
-```
-
----
-
-## 10. License
-This project is open-source and available under the MIT License.
