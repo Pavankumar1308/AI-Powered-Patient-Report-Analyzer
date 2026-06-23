@@ -130,92 +130,9 @@ AI-Patient-Report-Analyzer/
 
 ---
 
-## 5. Setup & Installation
 
-### Prerequisites
-- Python 3.10 or higher
-- pip
 
-### Steps
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/AI-Patient-Report-Analyzer.git
-cd AI-Patient-Report-Analyzer
-
-# 2. Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r backend/requirements.txt
-
-# 4. (Optional but recommended) Download the spaCy English model
-python -m spacy download en_core_web_sm
-
-# 5. Run the Flask app
-cd backend
-python app.py
-
-# 6. Open your browser at:
-http://127.0.0.1:5000
-```
-
-> Note: The app is designed to work even **without** spaCy / the language
-> model installed — it automatically falls back to the regex-based clinical
-> NER engine, so the core lab-value extraction and keyword detection
-> features always work.
-
----
-
-## 6. API Reference
-
-### `POST /api/analyze`
-Analyzes a patient report and returns structured insights.
-
-**Request Body:**
-```json
-{
-  "report_text": "Hemoglobin: 10.2 g/dL, Glucose: 145 mg/dL. Patient shows mild anemia."
-}
-```
-
-**Response:**
-```json
-{
-  "lab_values": [
-    {
-      "parameter": "Hemoglobin",
-      "value": 10.2,
-      "unit": "g/dL",
-      "normal_range": "13.0 - 17.0 g/dL",
-      "status": "Low"
-    },
-    {
-      "parameter": "Glucose",
-      "value": 145,
-      "unit": "mg/dL",
-      "normal_range": "70 - 99 mg/dL",
-      "status": "High"
-    }
-  ],
-  "keyword_findings": ["anemia"],
-  "generic_entities": [],
-  "summary": "Some values fall outside the normal range: Hemoglobin, Glucose. Notable clinical terms mentioned: anemia. This is a preliminary, AI-generated insight and is not a substitute for professional medical diagnosis.",
-  "spacy_used": false
-}
-```
-
-### `GET /api/health`
-Simple health-check endpoint, useful for deployment monitoring.
-
-```json
-{ "status": "ok", "service": "AI Patient Report Analyzer" }
-```
-
----
-
-## 7. How the NER / NLP Logic Works (Key Talking Point for Interviews)
+## 5. How the NER / NLP Logic Works (Key Talking Point for Interviews)
 
 Since general-purpose NER models (like spaCy's default English model) are
 **not trained on clinical/lab report vocabulary**, this project implements
@@ -240,7 +157,7 @@ under-performs on highly specific domain vocabulary without fine-tuning.
 
 ---
 
-## 8. Future Enhancements
+## 6. Future Enhancements
 - Fine-tune a transformer-based model (e.g. BioBERT / ClinicalBERT) for
   more accurate clinical NER.
 - Add file upload support for PDF/scanned reports with OCR.
